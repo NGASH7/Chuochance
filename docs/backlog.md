@@ -21,7 +21,8 @@ Items follow the phases in the approved build plan. Policy-dependent items stay 
 ## Phase 2 — Technical foundation
 
 - [x] Create a minimal Django project scaffold with environment-based settings and local-only development secret.
-- [ ] Select and provision PostgreSQL environments; add and lock a maintained PostgreSQL driver.
+- [x] Select MySQL as the project database and configure Django's MySQL backend with a pinned driver.
+- [ ] Confirm the MySQL/MariaDB server version, provision environments and application credentials, and validate charset, engine, timezone tables, backups, and restore.
 - [ ] Add CI and dependency vulnerability review.
 - [ ] Configure deployment secrets, HTTPS proxy, logging, monitoring, and error reporting.
 - [ ] Configure backups and demonstrate restore in staging.

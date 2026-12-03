@@ -19,6 +19,10 @@ Working register derived from the Chuochance New System Build Plan. No policy is
 | Payments | Verified school account process, bank batch controls, cheque payee/collector rules, failures and reissue | Finance | Open |
 | Operations | Volume, peak load, outage/recovery targets, backup retention, hosting and support coverage | Sponsor / IT | Open |
 
+## Confirmed technical direction
+
+- Database: MySQL 8.0, as specified by the project owner. The project is pinned to Django 5.2 LTS, which supports MySQL 8.0.11 and higher. Confirm the exact MySQL patch level before migrations.
+
 ## Working sessions and outputs
 
 Schedule sessions with applicant/community representatives, bursary staff, finance, program leadership, privacy/security, IT, and operations. Capture the normal path and offline exceptions from period setup through application, review, decision, notification, payment, appeal, reconciliation, and retention.
