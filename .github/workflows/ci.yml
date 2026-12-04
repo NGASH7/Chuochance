@@ -1,0 +1,42 @@
+name: Django checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: chuochance
+          MYSQL_USER: chuochance_app
+          MYSQL_PASSWORD: ci-only-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      DJANGO_DEBUG: "false"
+      DJANGO_SECRET_KEY: ci-only-secret-key
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      DJANGO_DB_NAME: chuochance
+      DJANGO_DB_USER: chuochance_app
+      DJANGO_DB_PASSWORD: ci-only-password
+      DJANGO_DB_HOST: 127.0.0.1
+      DJANGO_DB_PORT: "3306"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install --yes default-libmysqlclient-dev build-essential pkg-config
+      - run: python -m pip install --requirement requirements.txt
+      - run: python manage.py check
