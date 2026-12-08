@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+
+{% block title %}Chuochance Bursary — Nakuru County Education Fund{% endblock %}
+
+{% block content %}
+<div class="cc-landing">
+  <!-- HERO SECTION -->
+  <section class="cc-hero reveal">
+    <div class="cc-hero-content">
+      <div class="cc-badge">
+        <span class="cc-pulse"></span>
+        <span>Official Nakuru County Bursary Portal</span>
+      </div>
+      <h1>Empowering Nakuru Students to <span class="cc-highlight">Stay in School.</span></h1>
+      <p class="cc-lede">
+        Apply seamlessly for County educational support. Open to all verified Nakuru County residents—whether studying within Nakuru or at an institution anywhere in Kenya.
+      </p>
+      
+      <div class="cc-cta-group">
+<a class="cc-btn cc-btn-primary" href="{% if user.is_authenticated and user.role == 'applicant' %}{% url 'applicant_dashboard' %}{% else %}{% url 'register' %}{% endif %}">          <span>{% if user.is_authenticated and user.role == 'applicant' %}My Applications{% else %}Applicant Sign In / Apply{% endif %}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="cc-btn cc-btn-secondary" href="{% url 'login' %}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Staff Portal</span>
+        </a>
+      </div>
+
+      <div class="cc-trust-bar">
+        <div class="cc-trust-item"><strong>11</strong> Sub-Counties Covered</div>
+        <span class="cc-dot">•</span>
+        <div class="cc-trust-item"><strong>100%</strong> Paperless Tracking</div>
+        <span class="cc-dot">•</span>
+        <div class="cc-trust-item"><strong>Instant</strong> Confirmation Slip</div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE ELIGIBILITY & CHECKLIST WIDGET -->
+    <div class="cc-checker-card">
+      <div class="cc-checker-header">
+        <h3>Quick Eligibility & Checklist</h3>
+        <p>Preview your requirements before starting</p>
+      </div>
+      
+      <div class="cc-form-group">
+        <label for="subcounty-select">1. Home Sub-County (Nakuru)</label>
+        <select id="subcounty-select" class="cc-select">
+          <option value="">-- Select your Sub-County --</option>
+          <option value="Nakuru Town East">Nakuru Town East</option>
+          <option value="Nakuru Town West">Nakuru Town West</option>
+          <option value="Naivasha">Naivasha</option>
+          <option value="Gilgil">Gilgil</option>
+          <option value="Molo">Molo</option>
+          <option value="Njoro">Njoro</option>
+          <option value="Rongai">Rongai</option>
+          <option value="Subukia">Subukia</option>
+          <option value="Bahati">Bahati</option>
+          <option value="Kuresoi North">Kuresoi North</option>
+          <option value="Kuresoi South">Kuresoi South</option>
+        </select>
+      </div>
+
+      <div class="cc-form-group">
+        <label>2. Where is your school located?</label>
+        <div class="cc-toggle-group" role="group">
+          <button type="button" class="cc-toggle-btn active" data-path="inside">Inside Nakuru County</button>
+          <button type="button" class="cc-toggle-btn" data-path="outside">Outside Nakuru</button>
+        </div>
+      </div>
+
+      <div id="checker-result" class="cc-checker-result">
+        <div class="cc-result-status valid">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="result-headline">Eligible via Nakuru Directory Path</span>
+        </div>
+        <ul id="result-checklist" class="cc-checklist">
+          <li>Parent/Guardian Nakuru National ID</li>
+          <li>Select school directly from County dropdown</li>
+          <li>Current Fee Structure & Admission Letter</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE HOW IT WORKS TABS -->
+  <section class="cc-workflow reveal">
+    <div class="cc-section-head">
+      <h2>How Chuochance Works</h2>
+      <p>Click through the stages to see how your application moves from draft to disbursement.</p>
+    </div>
+
+    <div class="cc-tabs" role="tablist">
+      <button class="cc-tab active" data-tab="step1">01. Register & Save</button>
+      <button class="cc-tab" data-tab="step2">02. Choose School Path</button>
+      <button class="cc-tab" data-tab="step3">03. Upload & Submit</button>
+      <button class="cc-tab" data-tab="step4">04. Track & Print Slip</button>
+    </div>
+
+    <div class="cc-tab-panels">
+      <div class="cc-panel active" id="step1">
+        <div class="cc-panel-grid">
+          <div>
+            <span class="cc-step-tag">Step 1 of 4</span>
+            <h3>Create an account and work at your own pace</h3>
+            <p>You don't have to finish in one sitting. Save your progress as a draft, gather any missing documents from your school or chief, and resume anytime without losing data.</p>
+          </div>
+          <div class="cc-visual-box">
+            <div class="cc-mock-pill">Draft Auto-Saved ✓</div>
+            <div class="cc-mock-bar"><div style="width: 45%"></div></div>
+            <small>Application Progress: 45% Complete</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc-panel" id="step2">
+        <div class="cc-panel-grid">
+          <div>
+            <span class="cc-step-tag">Step 2 of 4</span>
+            <h3>Two flexible school paths, one unified workflow</h3>
+            <p>Attending a secondary school, TVET, or university inside Nakuru? Pick it straight from our verified directory. Studying outside the county? Easily record your institution's details in the exact same form.</p>
+          </div>
+          <div class="cc-visual-box">
+            <div class="cc-mock-pill">Path A: Nakuru County Directory</div>
+            <div class="cc-mock-pill alt">Path B: Out-of-County Institution</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc-panel" id="step3">
+        <div class="cc-panel-grid">
+          <div>
+            <span class="cc-step-tag">Step 3 of 4</span>
+            <h3>Secure digital document uploads</h3>
+            <p>Upload clear scans or phone photos of your ID, school ID, fee statement, and supporting welfare documents directly into our encrypted portal—no physical queues required.</p>
+          </div>
+          <div class="cc-visual-box">
+            <div class="cc-mock-pill">Fee_Structure_2026.pdf • Verified</div>
+            <div class="cc-mock-pill">Guardian_ID.jpg • Attached</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc-panel" id="step4">
+        <div class="cc-panel-grid">
+          <div>
+            <span class="cc-step-tag">Step 4 of 4</span>
+            <h3>Real-time status & printable confirmation slip</h3>
+            <p>Monitor permitted status updates right from your dashboard. Immediately upon submission, generate an official printable confirmation slip for your school bursar and personal records.</p>
+          </div>
+          <div class="cc-visual-box">
+            <div class="cc-mock-pill">Status: Submitted & Under Review</div>
+            <div class="cc-mock-pill alt">🖨️ Download Confirmation Slip</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE FAQ ACCORDION -->
+  <section class="cc-faq reveal">
+    <div class="cc-section-head">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="cc-accordion">
+      <div class="cc-acc-item">
+        <button class="cc-acc-trigger" aria-expanded="false">
+          <span>Can I apply if my school or university is outside Nakuru County?</span>
+          <span class="cc-acc-icon">+</span>
+        </button>
+        <div class="cc-acc-content">
+          <p>Yes. As long as you are a resident of Nakuru County, you are eligible. Simply select the option to record a school outside the county during your application.</p>
+        </div>
+      </div>
+
+      <div class="cc-acc-item">
+        <button class="cc-acc-trigger" aria-expanded="false">
+          <span>What happens after I submit my application?</span>
+          <span class="cc-acc-icon">+</span>
+        </button>
+        <div class="cc-acc-content">
+          <p>You will immediately unlock a printable application confirmation slip containing your reference details, and you can log back in anytime to view permitted status updates.</p>
+        </div>
+      </div>
+
+      <div class="cc-acc-item">
+        <button class="cc-acc-trigger" aria-expanded="false">
+          <span>Do I need to complete the application all at once?</span>
+          <span class="cc-acc-icon">+</span>
+        </button>
+        <div class="cc-acc-content">
+          <p>No. Your account lets you save your application progress and return later to upload remaining documents before final submission.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Eligibility & Path Checker Logic
+  const subcountySelect = document.getElementById("subcounty-select");
+  const toggleBtns = document.querySelectorAll(".cc-toggle-btn");
+  const resultHeadline = document.getElementById("result-headline");
+  const resultChecklist = document.getElementById("result-checklist");
+
+  let selectedPath = "inside";
+
+  function updateChecker() {
+    const subcounty = subcountySelect.value;
+    const prefix = subcounty ? `${subcounty} Resident — ` : "";
+
+    if (selectedPath === "inside") {
+      resultHeadline.textContent = `${prefix}Nakuru Directory Path`;
+      resultChecklist.innerHTML = `
+        <li>Applicant or Parent/Guardian Nakuru National ID</li>
+        <li>Select institution from the Nakuru County school directory</li>
+        <li>Latest school fee balance statement / admission letter</li>
+      `;
+    } else {
+      resultHeadline.textContent = `${prefix}Out-of-County School Path`;
+      resultChecklist.innerHTML = `
+        <li>Proof of Nakuru County residency (Parent/Guardian ID)</li>
+        <li>Manual entry of external school/institution name & code</li>
+        <li>Official fee structure & student admission details</li>
+      `;
+    }
+  }
+
+  subcountySelect.addEventListener("change", updateChecker);
+
+  toggleBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      toggleBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedPath = btn.dataset.path;
+      updateChecker();
+    });
+  });
+
+  // 2. Interactive Workflow Tabs
+  const tabs = document.querySelectorAll(".cc-tab");
+  const panels = document.querySelectorAll(".cc-panel");
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      tabs.forEach(t => t.classList.remove("active"));
+      panels.forEach(p => p.classList.remove("active"));
+      
+      tab.classList.add("active");
+      document.getElementById(tab.dataset.tab).classList.add("active");
+    });
+  });
+
+  // 3. FAQ Accordion
+  const accTriggers = document.querySelectorAll(".cc-acc-trigger");
+  accTriggers.forEach(trigger => {
+    trigger.addEventListener("click", () => {
+      const expanded = trigger.getAttribute("aria-expanded") === "true";
+      accTriggers.forEach(t => {
+        t.setAttribute("aria-expanded", "false");
+        t.nextElementSibling.style.maxHeight = null;
+      });
+      if (!expanded) {
+        trigger.setAttribute("aria-expanded", "true");
+        const content = trigger.nextElementSibling;
+        content.style.maxHeight = content.scrollHeight + "px";
+      }
+    });
+  });
+
+  // 4. Subtle Scroll Reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+});
+</script>
+{% endblock %}

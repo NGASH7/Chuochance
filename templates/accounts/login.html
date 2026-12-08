@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Sign in — Chuochance Bursary{% endblock %}
+{% block content %}
+<section class="cc-workflow">
+  <div class="cc-section-head">
+    <h2>Sign in</h2>
+    <p>Applicants sign in here. Staff are redirected to the staff portal.</p>
+  </div>
+
+  <div class="cc-tab-panels" style="max-width:520px;margin:0 auto;">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="cc-form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for err in field.errors %}<div style="color:#b91c1c;font-size:0.85rem">{{ err }}</div>{% endfor %}
+        </div>
+      {% endfor %}
+      {% for err in form.non_field_errors %}<div style="color:#b91c1c">{{ err }}</div>{% endfor %}
+      <div class="cc-cta-group" style="margin-top:1rem">
+        <button type="submit" class="cc-btn cc-btn-primary">Sign in</button>
+        <a class="cc-btn cc-btn-secondary" href="{% url 'register' %}">Create an account</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

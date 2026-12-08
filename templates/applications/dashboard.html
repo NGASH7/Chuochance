@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}My applications — Chuochance Bursary{% endblock %}
+
+{% block content %}
+<section class="app-dashboard">
+  <div class="app-dashboard-heading">
+    <div>
+      <p class="app-eyebrow">Applicant portal</p>
+      <h1>My applications</h1>
+      <p class="app-intro">Welcome, {{ user.get_full_name|default:user.username }}. View your bursary application and its latest status here.</p>
+    </div>
+  </div>
+
+  <section class="app-period-card" aria-labelledby="current-period-title">
+    <div>
+      <p class="app-eyebrow">Current application period</p>
+      {% if current_period %}
+        <h2 id="current-period-title">{{ current_period.name }}</h2>
+        <p class="app-muted">Applications close {{ current_period.closes_at|date:"j F Y, H:i" }}.</p>
+      {% else %}
+        <h2 id="current-period-title">No period is open right now</h2>
+        <p class="app-muted">Your existing applications remain available below. Check back when a new period opens.</p>
+      {% endif %}
+    </div>
+    {% if current_period %}
+      {% if current_application and current_application.workflow_state == "draft" %}
+        <span class="app-action app-action-muted" aria-disabled="true">Resume draft <small>Application form coming next</small></span>
+      {% elif current_application %}
+        <span class="app-action app-action-muted">Application already submitted</span>
+      {% else %}
+        <span class="app-action app-action-muted" aria-disabled="true">Start application <small>Application form coming next</small></span>
+      {% endif %}
+    {% endif %}
+  </section>
+
+  <section class="app-list-section" aria-labelledby="application-list-title">
+    <div class="app-list-heading">
+      <div>
+        <p class="app-eyebrow">Your records</p>
+        <h2 id="application-list-title">Application history</h2>
+      </div>
+      <span class="app-count">{{ applications|length }} application{{ applications|length|pluralize }}</span>
+    </div>
+
+    {% if applications %}
+      <div class="app-table-wrap">
+        <table class="app-table">
+          <thead><tr><th>Period</th><th>School</th><th>Status</th><th>Outcome</th><th>Last updated</th></tr></thead>
+          <tbody>
+            {% for application in applications %}
+              <tr>
+                <td data-label="Period">{{ application.period.name }}</td>
+                <td data-label="School">
+                  {% if application.nakuru_school %}{{ application.nakuru_school.name }}{% elif application.external_school %}{{ application.external_school.institution_name }}{% else %}Not selected{% endif %}
+                </td>
+                <td data-label="Status"><span class="app-status app-status-{{ application.workflow_state }}">{{ application.get_workflow_state_display }}</span></td>
+                <td data-label="Outcome">{{ application.get_outcome_display }}</td>
+                <td data-label="Last updated">{{ application.updated_at|date:"j M Y" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="app-empty-state">
+        <span class="app-empty-icon" aria-hidden="true">◎</span>
+        <h3>No applications yet</h3>
+        <p>When an application period is open, you can begin an application from this dashboard.</p>
+      </div>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}
